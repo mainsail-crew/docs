@@ -197,6 +197,7 @@ nav = [
 
 [project.plugins.redirects.redirect_maps]
 "remotemode.md" = "configuration/config-json.md"
+"overview/features/thumbnails.md" = "features/thumbnails.md"
 
 # -----------------------------------------------------------------------------
 # Theme
