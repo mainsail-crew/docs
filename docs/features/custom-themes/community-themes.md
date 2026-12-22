@@ -212,3 +212,13 @@ For details on setting up the `.theme` folder, see [Custom Themes](../custom-the
 **Repository:** [philrennie/mainsail-sticker-book](https://github.com/philrennie/mainsail-sticker-book/){:target="_blank"}
 
 ![Sticker Book](https://raw.githubusercontent.com/philrennie/mainsail-sticker-book/main/screenshot.jpg){ loading=lazy }
+
+
+### Hjort Gold
+*Black and warm gold for dark mode on desktop and mobile*
+
+**ID:** `20`  
+**Author:** [HjortCreations](https://github.com/HjortCreations/){:target="_blank"}  
+**Repository:** [HjortCreations/Hjort-Gold](https://github.com/HjortCreations/Hjort-Gold/){:target="_blank"}
+
+![Hjort Gold](https://raw.githubusercontent.com/HjortCreations/Hjort-Gold/main/screenshot.png){ loading=lazy }
