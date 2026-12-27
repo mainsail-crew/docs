@@ -44,6 +44,7 @@ nav = [
 
     { "Overview" = [
       { "Features" = [
+        { "Authorization" = "features/authorization.md" },
         { "Bed Mesh" = "features/bed-mesh.md" },
         { "Built-in Themes" = "features/built-in-themes.md" },
         { "Console" = "features/console.md" },
@@ -102,6 +103,7 @@ nav = [
     ]},
 
     { "FAQ" = [
+      { "Login Dialog" = "faq/login-dialog.md" },
       { "printer.cfg Snippets" = "faq/printer-cfg-snippets.md" },
       { "Remote Access" = "faq/remote-access.md" },
       { "Klipper warnings" = [
@@ -115,9 +117,6 @@ nav = [
       ]},
       { "Moonraker warnings" = [
         { "PolicyKit Permissions" = "faq/moonraker_warnings/policykit-permissions.md" },
-      ]},
-      { "Mainsail errors" = [
-        { "Unauthorized" = "faq/mainsail_errors/connection-unauthorized.md" },
       ]},
     ]},
 
@@ -276,7 +275,7 @@ nav = [
 
 # FAQ index pages
 "faq/klipper_errors.md" = "faq/klipper_errors/command-format-mismatch.md"
-"faq/mainsail_errors.md" = "faq/mainsail_errors/connection-unauthorized.md"
+"faq/mainsail_errors.md" = "faq/login-dialog.md"
 "faq/moonraker_warnings.md" = "faq/moonraker_warnings/policykit-permissions.md"
 
 # FAQ changed filenames (singular -> plural)
@@ -301,6 +300,7 @@ nav = [
 "overview/developement/code-standards.md" = "development/contributing.md#code-standards"
 "faq/klipper_warnings/deprecated_value.md" = "faq/klipper_warnings/deprecated_values.md"
 "faq/klipper_warnings/runtime_warning.md" = "faq/klipper_warnings/runtime-warnings.md"
+"faq/mainsail_errors/connection-unauthorized.md" = "faq/login-dialog.md"
 
 # -----------------------------------------------------------------------------
 # Theme
