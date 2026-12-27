@@ -113,6 +113,10 @@ nav = [
 ]
 ```
 
+### Moving or Renaming a Page
+Add a redirect from the old path to the new one in `zensical.toml` under
+`[project.plugins.redirects.redirect_maps]`. Released Mainsail versions keep linking to old URLs.
+
 ## CI/CD Notes
 - Build output (`site/`) is gitignored
 - Deploys via GitHub Pages

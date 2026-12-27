@@ -195,9 +195,112 @@ nav = [
 # Redirects
 # -----------------------------------------------------------------------------
 
+# Format: "old/path.md" = "new/path.md"
+# The old path must not exist as a file in docs/.
+
 [project.plugins.redirects.redirect_maps]
-"remotemode.md" = "configuration/config-json.md"
+# Setup / Getting Started
+"setup/getting-started.md" = "setup/index.md"
+"setup/getting-started/manual-setup.md" = "setup/manual.md"
+"setup/getting-started/my.mainsail.xyz.md" = "setup/mymainsail.md"
+"setup/getting-started/docker.md" = "setup/docker.md"
+"setup/getting-started/kiauh.md" = "setup/kiauh.md"
+
+# Setup / Updates
+"setup/updates.md" = "update/update-manager.md"
+"setup/updates/update-manager.md" = "update/update-manager.md"
+"setup/updates/manual-update.md" = "update/manual.md"
+
+# Setup / Configuration
+"setup/configuration.md" = "configuration/mainsail-cfg.md"
+"configuration.md" = "configuration/mainsail-cfg.md"
+
+# Overview / Features
+"overview/features.md" = "features/bed-mesh.md"
+"overview/features/bed-mesh.md" = "features/bed-mesh.md"
+"overview/features/bed-mesh.md.md" = "features/bed-mesh.md"
+"overview/features/console.md" = "features/console.md"
+"overview/features/dashboard-organisation.md" = "features/dashboard-organisation.md"
+"overview/features/exclude-objects.md" = "features/exclude-objects.md"
+"overview/features/hide-macros-outputs-or-fans.md" = "features/hide-macros-outputs-or-fans.md"
+"overview/features/localization.md" = "features/localization.md"
+"overview/features/macro-management-stub.md" = "features/macro-management.md"
+"overview/features/macro-prompts.md" = "features/macro-prompts.md"
+"overview/features/presets.md" = "features/presets.md"
+"overview/features/print-history-and-statistics.md" = "features/print-history-and-statistics.md"
+"overview/features/query-devices.md" = "features/query-devices.md"
+"overview/features/built-in-themes.md" = "features/built-in-themes.md"
 "overview/features/thumbnails.md" = "features/thumbnails.md"
+"overview/features/webcam.md" = "features/webcams.md"
+"features.md" = "features/bed-mesh.md"
+
+# Overview / Features / Themes
+"overview/features/themes.md" = "features/custom-themes.md"
+"overview/features/themes/themes.md" = "features/custom-themes/community-themes.md"
+"overview/features/themes/backgrounds.md" = "features/custom-themes/backgrounds.md"
+"overview/features/themes/logos-and-icons.md" = "features/custom-themes/logos-and-icons.md"
+"overview/features/themes/custom-navigation.md" = "features/custom-themes/custom-navigation.md"
+"overview/features/themes/custom-css.md" = "features/custom-themes/custom-css.md"
+"overview/features/themes/prepare.md" = "features/custom-themes.md"
+
+# Overview / Settings
+"overview/settings.md" = "settings/general.md"
+"overview/settings/console.md" = "settings/console.md"
+"overview/settings/control.md" = "settings/control.md"
+"overview/settings/dashboard.md" = "settings/dashboard.md"
+"overview/settings/editor.md" = "settings/editor.md"
+"overview/settings/general.md" = "settings/general.md"
+"overview/settings/macros.md" = "settings/macros.md"
+"overview/settings/printers.md" = "settings/printers.md"
+"overview/settings/ui-settings.md" = "settings/ui-settings.md"
+"overview/settings/webcams.md" = "settings/webcams.md"
+
+# Overview / Slicer
+"overview/slicer.md" = "slicers/index.md"
+"overview/slicer/cura.md" = "slicers/cura.md"
+"overview/slicer/ideamaker.md" = "slicers/ideamaker.md"
+"overview/slicer/prusaslicer.md" = "slicers/prusaslicer.md"
+"overview/slicer/superslicer.md" = "slicers/index.md"
+
+# Overview / Quicktips
+"overview/quicktips.md" = "faq/remote-access.md"
+"overview/quicktips/remote-access.md" = "faq/remote-access.md"
+"overview/quicktips/config-json.md" = "configuration/config-json.md"
+"overview/quicktips/slicer-upload.md" = "slicers/index.md"
+"overview/quicktips/additional-sensors.md" = "faq/printer-cfg-snippets.md#additional-sensors"
+"overview/quicktips/disable-octoprint-lcd-menu.md" = "faq/printer-cfg-snippets.md#disable-octoprint-lcd-menu"
+
+# FAQ / Getting Help
+"faq/getting-help/discord.md" = "getting-help/discord.md"
+"faq/getting-help/github-discussions.md" = "getting-help/github-discussions.md"
+
+# FAQ index pages
+"faq/klipper_errors.md" = "faq/klipper_errors/command-format-mismatch.md"
+"faq/mainsail_errors.md" = "faq/mainsail_errors/connection-unauthorized.md"
+"faq/moonraker_warnings.md" = "faq/moonraker_warnings/policykit-permissions.md"
+
+# FAQ changed filenames (singular -> plural)
+"faq/klipper_warnings/deprecated_option.md" = "faq/klipper_warnings/deprecated_options.md"
+"faq/klipper_warnings/runtime-warning.md" = "faq/klipper_warnings/runtime-warnings.md"
+
+# About / Development
+"about/development/environment.md" = "development/development-setup.md"
+
+# MainsailOS
+"mainsailos/faq/linux-rpi-mcu.md" = "mainsailos/faq/linux-mcu.md"
+
+# Links used by Mainsail releases
+"remotemode.md" = "configuration/config-json.md"
+"necessary-configuration.md" = "configuration/mainsail-cfg.md"
+"features/bedmesh.md" = "features/bed-mesh.md"
+"features/history.md" = "features/print-history-and-statistics.md"
+"features/theming.md" = "features/custom-themes.md"
+"quicktips/additional-sensors.md" = "faq/printer-cfg-snippets.md#additional-sensors"
+"quicktips/thumbnails.md" = "features/thumbnails.md"
+"development/code-standards.md" = "development/contributing.md#code-standards"
+"overview/developement/code-standards.md" = "development/contributing.md#code-standards"
+"faq/klipper_warnings/deprecated_value.md" = "faq/klipper_warnings/deprecated_values.md"
+"faq/klipper_warnings/runtime_warning.md" = "faq/klipper_warnings/runtime-warnings.md"
 
 # -----------------------------------------------------------------------------
 # Theme
