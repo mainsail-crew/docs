@@ -25,6 +25,9 @@ browser's own push service, so your phone does not need to reach the printer to 
     [Tailscale](https://tailscale.com/kb/1242/tailscale-serve) work the same way. `localhost` also
     counts as secure during development.
 
+    On the printer, Moonraker needs the `cryptography` Python package, which it does not install
+    by itself. See [Install cryptography on the printer](#install-cryptography-on-the-printer).
+
 !!! warning "iOS"
     On iOS the Push API only exists once the web app has been **added to the home screen**. Open
     Mainsail in Safari, share → *Add to Home Screen*, then open it from the home screen icon. The
@@ -95,6 +98,36 @@ is produced locally by the browser, so it works before the printer side is set u
 A device can be removed again from **Connected Devices** at the bottom of the section, which lists
 every subscription the printer holds. That list is shown on any device, so a phone that was reset
 or reinstalled can be dropped from a desktop.
+
+## Install cryptography on the printer
+
+Apprise turns its `vapid://` plugin off unless the `cryptography` Python package is installed, and
+Moonraker does not install it. Without it Moonraker sends nothing at all. Install it once into
+Moonraker's environment, then restart Moonraker:
+
+```bash
+~/moonraker-env/bin/pip install cryptography
+sudo systemctl restart moonraker
+```
+
+`cryptography` ships prebuilt wheels for x86_64, aarch64 and armv7l (Debian 11 or later), so on
+a Raspberry Pi or similar board this takes a few seconds.
+
+!!! warning "Boards without a prebuilt wheel"
+    On boards with no wheel, such as the MIPS boards in some Creality printers, pip has to build
+    `cryptography` from source. That needs the Rust toolchain and can take hours, which is why
+    Moonraker does not install it for everyone. If the install starts compiling, it is safe to
+    stop it with Ctrl+C; push notifications just won't be available on that board.
+
+Apprise also needs to be **2.0.0 or newer**: older versions send every push to the wrong address
+and the push service rejects it. A current Moonraker already installs a newer version. To check,
+look for `Loading notifiers, Apprise version` in `moonraker.log`, or run:
+
+```bash
+~/moonraker-env/bin/pip show apprise
+```
+
+If it is older than 2.0.0, update Moonraker, or run `~/moonraker-env/bin/pip install -U apprise`.
 
 ## Send notifications from Moonraker
 
@@ -297,6 +330,8 @@ NOTIFY TITLE="Bed levelled" MESSAGE="Starting the first layer"
 | --- | --- |
 | "Push notifications require a secure connection" | Mainsail is being served over HTTP. Reach it through one of the HTTPS options under [Remote Access](../faq/remote-access.md). |
 | "Add Mainsail to your home screen…" | iOS only exposes push to an installed web app. |
+| The test notification works but the printer never notifies, and `moonraker.log` shows no `Vapid` line | `cryptography` is not installed in `moonraker-env`, so Apprise has turned `vapid://` off. See [Install cryptography on the printer](#install-cryptography-on-the-printer). |
+| `moonraker.log` shows `Failed to send … Vapid notification … error=404` | Apprise is older than 2.0.0. Update it as described under [Install cryptography on the printer](#install-cryptography-on-the-printer). |
 | The test notification works but the printer never notifies | Your device is not in `subscriptions.json`, or the `<device>` name in the notifier URL does not match its key. |
 | Progress or runout settings are missing | Klipper has not restarted since Mainsail installed the macros. It restarts automatically when the printer is idle; if a print was running, wait for it to finish. |
 | **Test Notification** and **Enable Notifications** are missing | They are shown only in the installed web app, since a plain browser tab is not what receives the notifications. |
